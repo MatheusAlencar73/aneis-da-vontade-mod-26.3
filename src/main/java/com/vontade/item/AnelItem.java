@@ -17,6 +17,8 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
+import com.vontade.habilidade.Habilidade;
+import com.vontade.portador.SelecaoHabilidade;
 import com.vontade.power.Construtos;
 import com.vontade.power.EnergiaAnel;
 import com.vontade.registry.ModBlocks;
@@ -24,7 +26,8 @@ import com.vontade.registry.ModBlocks;
 /**
  * O anel.
  *  - Clique direito: forma o construto selecionado.
- *  - Agachar + clique direito: troca de construto.
+ *  - Tecla R (configurável) ou agachar + clique direito: troca de habilidade.
+ *    A habilidade escolhida fica guardada no jogador, não no item (ver EstadoPortador).
  *  - Clique direito numa Lanterna da Vontade: recarrega 100%.
  *  - Passivas (voo, suporte vital) ficam em {@link com.vontade.power.PassivasAnel}.
  */
@@ -45,16 +48,14 @@ public class AnelItem extends Item {
 			return InteractionResult.SUCCESS;
 		}
 
+		// Atalho antigo, mantido para quem não quer usar a tecla: agachar + clique troca de habilidade.
 		if (player.isShiftKeyDown()) {
-			ModoConstruto novo = EnergiaAnel.modo(anel).proximo();
-			EnergiaAnel.setModo(anel, novo);
-			player.sendOverlayMessage(Component.translatable("message.vontade.modo", novo.nome()).withStyle(ChatFormatting.GREEN));
-			server.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.AMETHYST_BLOCK_CHIME, SoundSource.PLAYERS, 0.8F, 1.6F);
+			SelecaoHabilidade.proxima(player);
 			return InteractionResult.SUCCESS;
 		}
 
-		ModoConstruto modo = EnergiaAnel.modo(anel);
-		int custo = modo.custo();
+		Habilidade habilidade = SelecaoHabilidade.atual(player);
+		int custo = habilidade.custo().getAsInt();
 		boolean criativo = player.getAbilities().instabuild;
 
 		if (!criativo && EnergiaAnel.get(anel) < custo) {
@@ -63,10 +64,11 @@ public class AnelItem extends Item {
 			return InteractionResult.FAIL;
 		}
 
-		if (Construtos.executar(modo, server, player)) {
+		if (habilidade.executar(server, player)) {
 			EnergiaAnel.gastar(anel, player, custo);
-			if (modo.recargaTicks() > 0) {
-				player.getCooldowns().addCooldown(anel, modo.recargaTicks());
+			int recarga = habilidade.recarga().getAsInt();
+			if (recarga > 0) {
+				player.getCooldowns().addCooldown(anel, recarga);
 			}
 		}
 
@@ -113,7 +115,6 @@ public class AnelItem extends Item {
 	@SuppressWarnings("deprecation")
 	public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> tooltip, TooltipFlag flag) {
 		tooltip.accept(Component.translatable("tooltip.vontade.energia", EnergiaAnel.percent(stack)).withStyle(ChatFormatting.GREEN));
-		tooltip.accept(Component.translatable("tooltip.vontade.modo", EnergiaAnel.modo(stack).nome()).withStyle(ChatFormatting.AQUA));
 		if (EnergiaAnel.get(stack) == 0) {
 			tooltip.accept(Component.translatable("tooltip.vontade.descarregado").withStyle(ChatFormatting.GOLD));
 		}

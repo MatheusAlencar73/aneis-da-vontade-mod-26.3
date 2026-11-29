@@ -22,7 +22,6 @@ public final class ModItems {
 					.rarity(Rarity.EPIC)
 					.fireResistant()
 					.component(ModComponents.ENERGIA, 0)
-					.component(ModComponents.MODO, 0)
 	);
 
 	/** Ingrediente intermediário: o "foco" que transforma vontade em luz sólida. */

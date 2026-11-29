@@ -8,7 +8,6 @@ import net.minecraft.world.item.ItemStack;
 
 import com.vontade.config.VontadeConfig;
 import com.vontade.item.AnelItem;
-import com.vontade.item.ModoConstruto;
 import com.vontade.registry.ModComponents;
 
 /** Leitura e gasto da energia guardada no anel. Sem estado global: tudo vive no ItemStack. */
@@ -29,14 +28,6 @@ public final class EnergiaAnel {
 
 	public static int percent(ItemStack stack) {
 		return get(stack) * 100 / MAX;
-	}
-
-	public static ModoConstruto modo(ItemStack stack) {
-		return ModoConstruto.porIndice(stack.getOrDefault(ModComponents.MODO, 0));
-	}
-
-	public static void setModo(ItemStack stack, ModoConstruto modo) {
-		stack.set(ModComponents.MODO, modo.ordinal());
 	}
 
 	/**

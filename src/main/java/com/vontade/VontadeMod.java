@@ -8,7 +8,10 @@ import net.minecraft.resources.Identifier;
 import net.fabricmc.api.ModInitializer;
 
 import com.vontade.config.VontadeConfig;
+import com.vontade.habilidade.Habilidades;
 import com.vontade.power.PassivasAnel;
+import com.vontade.rede.ModRede;
+import com.vontade.registry.ModAttachments;
 import com.vontade.registry.ModBlocks;
 import com.vontade.registry.ModComponents;
 import com.vontade.registry.ModCreativeTab;
@@ -32,10 +35,13 @@ public class VontadeMod implements ModInitializer {
 	public void onInitialize() {
 		VontadeConfig.load();
 		ModComponents.initialize();
+		ModAttachments.initialize();
+		Habilidades.initialize();
 		ModBlocks.initialize();
 		ModItems.initialize();
 		ModCreativeTab.initialize();
 		PassivasAnel.register();
+		ModRede.initialize();
 
 		LOGGER.info("Anéis da Vontade carregado (modo leve: {}).", VontadeConfig.get().modoLeve);
 	}

@@ -29,7 +29,6 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import com.vontade.config.VontadeConfig;
-import com.vontade.item.ModoConstruto;
 import com.vontade.registry.ModBlocks;
 import com.vontade.registry.ModTags;
 
@@ -48,22 +47,10 @@ public final class Construtos {
 	private Construtos() {
 	}
 
-	/** @return true se o construto foi formado (aí a energia é gasta e a recarga começa). */
-	public static boolean executar(ModoConstruto modo, ServerLevel level, Player player) {
-		return switch (modo) {
-			case RAJADA -> rajada(level, player);
-			case ESCUDO -> escudo(level, player);
-			case MARRETA -> marreta(level, player);
-			case JAULA -> jaula(level, player);
-			case PONTE -> ponte(level, player);
-			case TRATOR -> trator(level, player);
-		};
-	}
-
 	// ------------------------------------------------------------------
 	// Rajada: feixe instantâneo (hitscan). Sem projétil = nada para simular por tick.
 	// ------------------------------------------------------------------
-	private static boolean rajada(ServerLevel level, Player player) {
+	public static boolean rajada(ServerLevel level, Player player) {
 		VontadeConfig c = VontadeConfig.get();
 		Mira mira = mirar(level, player, c.alcanceRajada, true);
 
@@ -88,7 +75,7 @@ public final class Construtos {
 	// ------------------------------------------------------------------
 	// Escudo: bolha de luz sólida ao redor do portador + Resistência II.
 	// ------------------------------------------------------------------
-	private static boolean escudo(ServerLevel level, Player player) {
+	public static boolean escudo(ServerLevel level, Player player) {
 		VontadeConfig c = VontadeConfig.get();
 		int raio = c.raioEscudoEfetivo();
 		BlockPos centro = player.blockPosition().above();
@@ -115,7 +102,7 @@ public final class Construtos {
 	// ------------------------------------------------------------------
 	// Marreta: golpe em área à frente, com empurrão forte.
 	// ------------------------------------------------------------------
-	private static boolean marreta(ServerLevel level, Player player) {
+	public static boolean marreta(ServerLevel level, Player player) {
 		VontadeConfig c = VontadeConfig.get();
 		Vec3 olhar = player.getLookAngle();
 		Vec3 impacto = player.getEyePosition().add(olhar.scale(3.0));
@@ -141,7 +128,7 @@ public final class Construtos {
 	// ------------------------------------------------------------------
 	// Jaula: prende a criatura mirada numa caixa oca de luz sólida.
 	// ------------------------------------------------------------------
-	private static boolean jaula(ServerLevel level, Player player) {
+	public static boolean jaula(ServerLevel level, Player player) {
 		VontadeConfig c = VontadeConfig.get();
 		Mira mira = mirar(level, player, c.alcanceJaula, true);
 
@@ -188,7 +175,7 @@ public final class Construtos {
 	// ------------------------------------------------------------------
 	// Ponte: passarela 3 de largura. Olhando para cima vira rampa; para baixo, descida.
 	// ------------------------------------------------------------------
-	private static boolean ponte(ServerLevel level, Player player) {
+	public static boolean ponte(ServerLevel level, Player player) {
 		VontadeConfig c = VontadeConfig.get();
 		Direction frente = player.getDirection();
 		Direction lado = frente.getClockWise();
@@ -212,7 +199,7 @@ public final class Construtos {
 	// ------------------------------------------------------------------
 	// Trator: puxa a entidade mirada (criaturas, itens, barcos...) para perto.
 	// ------------------------------------------------------------------
-	private static boolean trator(ServerLevel level, Player player) {
+	public static boolean trator(ServerLevel level, Player player) {
 		VontadeConfig c = VontadeConfig.get();
 		Mira mira = mirar(level, player, c.alcanceTrator, false);
 		Entity alvo = mira.entidade();

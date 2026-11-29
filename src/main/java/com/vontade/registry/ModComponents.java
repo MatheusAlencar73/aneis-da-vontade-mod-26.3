@@ -20,7 +20,11 @@ public final class ModComponents {
 					.build()
 	);
 
-	/** Índice do construto selecionado (ver {@link com.vontade.item.ModoConstruto}). */
+	/**
+	 * Antigo índice do construto (versão 1.0). Não é mais usado: a habilidade escolhida
+	 * agora fica no jogador (ver EstadoPortador). Continua registrado só para que anéis
+	 * de mundos antigos carreguem sem erro.
+	 */
 	public static final DataComponentType<Integer> MODO = Registry.register(
 			BuiltInRegistries.DATA_COMPONENT_TYPE,
 			VontadeMod.id("modo"),
