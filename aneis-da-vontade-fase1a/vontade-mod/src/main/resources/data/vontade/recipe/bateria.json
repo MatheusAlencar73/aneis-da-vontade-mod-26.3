@@ -1,0 +1,18 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"pattern": [
+		" N ",
+		"ILI",
+		" I "
+	],
+	"key": {
+		"N": "vontade:nucleo_vontade",
+		"I": "minecraft:iron_ingot",
+		"L": "vontade:lanterna"
+	},
+	"result": {
+		"id": "vontade:bateria",
+		"count": 1
+	}
+}

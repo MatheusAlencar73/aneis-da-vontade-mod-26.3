@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "III",
+    "GNG",
+    "IEI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass",
+    "N": "vontade:nucleo_vontade",
+    "E": "minecraft:emerald_block"
+  },
+  "result": {
+    "id": "vontade:lanterna",
+    "count": 1
+  }
+}
