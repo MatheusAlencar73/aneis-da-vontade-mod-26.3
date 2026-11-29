@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "vontade",
+	"version": "${version}",
+	"name": "Anéis da Vontade",
+	"description": "Um anel movido a força de vontade: construtos de luz sólida, rajadas, escudos, jaulas, pontes e voo. Feito para rodar bem até em PCs fracos.",
+	"authors": [
+		"Comunidade"
+	],
+	"contact": {},
+	"license": "MIT",
+	"icon": "assets/vontade/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.vontade.VontadeMod"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"sodium": "*",
+		"lithium": "*",
+		"ferritecore": "*"
+	}
+}
