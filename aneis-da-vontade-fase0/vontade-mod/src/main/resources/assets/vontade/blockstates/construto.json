@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=false": {
+      "model": "vontade:block/construto"
+    },
+    "lit=true": {
+      "model": "vontade:block/construto"
+    }
+  }
+}
