@@ -42,5 +42,7 @@
   "message.vontade.bateria_equipada": "Battery equipped. Recharge the ring with the B key.",
   "tooltip.vontade.reserva": "Reserve: %s / %s",
   "tooltip.vontade.dica_bateria": "Right-click: equip. B key: recharge the ring.",
-  "tooltip.vontade.dica_equipar": "Sneak + right-click: equip in the ring slot"
+  "tooltip.vontade.dica_equipar": "Sneak + right-click: equip in the ring slot",
+  "command.vontade.nivel": "Ring level set to %s",
+  "command.vontade.info": "Ring level %s | XP %s | Energy %s / %s"
 }

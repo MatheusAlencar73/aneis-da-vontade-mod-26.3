@@ -3,7 +3,10 @@
 	"package": "com.vontade.mixin.client",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
-		"InventoryScreenMixin"
+		"InventoryScreenMixin",
+		"AvatarRenderStateMixin",
+		"LivingEntityRendererMixin",
+		"AvatarRendererMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
