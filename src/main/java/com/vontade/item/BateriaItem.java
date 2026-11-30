@@ -51,7 +51,7 @@ public class BateriaItem extends Item {
 			if (naMao.isEmpty()) {
 				player.setItemInHand(hand, noSlot);
 			} else if (!player.getInventory().add(noSlot)) {
-				player.drop(noSlot, false);
+				player.spawnAtLocation(level, noSlot);
 			}
 		}
 
