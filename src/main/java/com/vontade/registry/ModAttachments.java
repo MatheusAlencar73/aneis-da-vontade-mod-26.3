@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.attachment.v1.AttachmentSyncPredicate;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 
 import com.vontade.VontadeMod;
+import com.vontade.equipamento.Equipamento;
 import com.vontade.portador.EstadoPortador;
 
 public final class ModAttachments {
@@ -21,6 +22,16 @@ public final class ModAttachments {
 					.persistent(EstadoPortador.CODEC)
 					.copyOnDeath()
 					.syncWith(EstadoPortador.STREAM_CODEC, AttachmentSyncPredicate.all())
+	);
+
+	/** Os dois slots próprios (anel e bateria). Ficam com o jogador ao morrer. */
+	public static final AttachmentType<Equipamento> EQUIPAMENTO = AttachmentRegistry.create(
+			VontadeMod.id("equipamento"),
+			builder -> builder
+					.initializer(() -> Equipamento.VAZIO)
+					.persistent(Equipamento.CODEC)
+					.copyOnDeath()
+					.syncWith(Equipamento.STREAM_CODEC, AttachmentSyncPredicate.all())
 	);
 
 	private ModAttachments() {

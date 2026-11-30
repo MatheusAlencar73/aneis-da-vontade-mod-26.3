@@ -21,8 +21,11 @@ public final class ModCreativeTab {
 			.title(Component.translatable("itemGroup.vontade.aba"))
 			.displayItems((parameters, output) -> {
 				ItemStack carregado = new ItemStack(ModItems.ANEL);
-				EnergiaAnel.set(carregado, EnergiaAnel.MAX);
+				EnergiaAnel.set(carregado, EnergiaAnel.max(carregado));
 				output.accept(carregado);
+				ItemStack bateria = new ItemStack(ModItems.BATERIA);
+				EnergiaAnel.set(bateria, EnergiaAnel.max(bateria));
+				output.accept(bateria);
 				output.accept(ModItems.NUCLEO_VONTADE);
 				output.accept(ModBlocks.LANTERNA);
 			})

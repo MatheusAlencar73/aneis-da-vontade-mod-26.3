@@ -29,6 +29,9 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import com.vontade.config.VontadeConfig;
+import com.vontade.equipamento.Equipamento;
+import com.vontade.item.BateriaItem;
+import com.vontade.portador.Niveis;
 import com.vontade.registry.ModBlocks;
 import com.vontade.registry.ModTags;
 
@@ -225,13 +228,36 @@ public final class Construtos {
 	// ------------------------------------------------------------------
 	// Recarga na Lanterna.
 	// ------------------------------------------------------------------
+	/**
+	 * Recarga completa numa Lanterna da Vontade: o anel informado (ou o equipado, se for vazio)
+	 * vai a 100% da capacidade do nível atual, e a bateria equipada também enche.
+	 */
 	public static void recarregar(ServerLevel level, Player player, ItemStack anel, BlockPos lanterna) {
-		if (EnergiaAnel.get(anel) >= EnergiaAnel.MAX) {
+		if (!EnergiaAnel.isAnel(anel)) {
+			anel = Equipamento.de(player).anel();
+		}
+
+		boolean mudou = false;
+		if (EnergiaAnel.isAnel(anel)) {
+			EnergiaAnel.definirCapacidade(anel, Niveis.capacidade(Niveis.nivelDe(player)));
+			if (EnergiaAnel.get(anel) < EnergiaAnel.max(anel)) {
+				EnergiaAnel.set(anel, EnergiaAnel.max(anel));
+				mudou = true;
+			}
+		}
+
+		ItemStack bateria = Equipamento.de(player).bateria();
+		if (bateria.getItem() instanceof BateriaItem && EnergiaAnel.get(bateria) < EnergiaAnel.max(bateria)) {
+			EnergiaAnel.set(bateria, EnergiaAnel.max(bateria));
+			Equipamento.definirSlot(player, Equipamento.SLOT_BATERIA, bateria.copy());
+			mudou = true;
+		}
+
+		if (!mudou) {
 			player.sendOverlayMessage(Component.translatable("message.vontade.ja_cheio").withStyle(ChatFormatting.GREEN));
 			return;
 		}
 
-		EnergiaAnel.set(anel, EnergiaAnel.MAX);
 		player.sendOverlayMessage(Component.translatable("message.vontade.recarregado").withStyle(ChatFormatting.GREEN, ChatFormatting.BOLD));
 
 		Vec3 topo = Vec3.atCenterOf(lanterna).add(0.0, 0.4, 0.0);

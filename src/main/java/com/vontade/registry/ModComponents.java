@@ -10,7 +10,7 @@ import com.vontade.VontadeMod;
 
 /** Dados guardados no próprio ItemStack do anel (sincronizados com o cliente em VarInt: 1-2 bytes). */
 public final class ModComponents {
-	/** Energia do anel, de 0 a {@link com.vontade.power.EnergiaAnel#MAX}. */
+	/** Energia guardada no item (anel ou bateria), de 0 até a CAPACIDADE do item. */
 	public static final DataComponentType<Integer> ENERGIA = Registry.register(
 			BuiltInRegistries.DATA_COMPONENT_TYPE,
 			VontadeMod.id("energia"),
@@ -28,6 +28,16 @@ public final class ModComponents {
 	public static final DataComponentType<Integer> MODO = Registry.register(
 			BuiltInRegistries.DATA_COMPONENT_TYPE,
 			VontadeMod.id("modo"),
+			DataComponentType.<Integer>builder()
+					.persistent(ExtraCodecs.NON_NEGATIVE_INT)
+					.networkSynchronized(ByteBufCodecs.VAR_INT)
+					.build()
+	);
+
+	/** Capacidade máxima de energia do item. No anel, acompanha o nível do portador. */
+	public static final DataComponentType<Integer> CAPACIDADE = Registry.register(
+			BuiltInRegistries.DATA_COMPONENT_TYPE,
+			VontadeMod.id("capacidade"),
 			DataComponentType.<Integer>builder()
 					.persistent(ExtraCodecs.NON_NEGATIVE_INT)
 					.networkSynchronized(ByteBufCodecs.VAR_INT)

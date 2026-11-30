@@ -18,7 +18,7 @@ O mod precisa estar no cliente **e** no servidor (tem itens e blocos novos).
 1. Faça um **Núcleo de Vontade**: pó de glowstone em cima e embaixo, esmeralda dos lados, olho do ender no centro.
 2. Faça o **Anel da Vontade** (núcleo em cima, lingotes de ferro em volta, formato de anel) e a **Lanterna da Vontade** (ferro, vidro, núcleo e bloco de esmeralda).
 3. O anel nasce descarregado. Coloque a lanterna e clique nela com o anel: 100% de carga.
-4. **Clique direito** forma o construto escolhido. **Agachar + clique direito** troca de construto.
+4. **Clique direito** usa a habilidade escolhida. **R** vai para a próxima e **G** volta para a anterior (troque as teclas em Opções → Controles → Atalhos). Agachar + clique direito também troca.
 
 | Construto | O que faz | Custo (de 1000) |
 |---|---|---|
@@ -58,7 +58,7 @@ Arquivo `config/vontade.json` (criado na primeira execução):
 ./gradlew build
 ```
 
-O `.jar` sai em `build/libs/aneis-da-vontade-1.0.0+26.3.jar`. Precisa de JDK 25.
+O `.jar` sai em `build/libs/aneis-da-vontade-1.2.0+26.3.jar`. Precisa de JDK 25.
 
 Se você subir este projeto num repositório do GitHub, o workflow em `.github/workflows/build.yml` compila sozinho a cada push e deixa o `.jar` em **Actions → build → Artifacts**, sem precisar instalar Java no seu PC.
 
@@ -71,12 +71,16 @@ src/main/java/com/vontade/
   VontadeMod.java            entrada do mod
   config/VontadeConfig.java  config JSON
   registry/                  itens, blocos, componentes, tags, aba criativa
-  item/AnelItem.java         uso, troca de modo, recarga, barra de energia
-  item/ModoConstruto.java    lista de construtos
+  item/AnelItem.java         uso, recarga, barra de energia
+  habilidade/                registro de habilidades (adicionar uma = uma linha)
+  portador/                  estado do jogador (habilidade, nível, XP), sincronizado
+  rede/                      pacotes cliente → servidor
   power/Construtos.java      os poderes ativos
   power/PassivasAnel.java    voo e suporte vital
   power/EnergiaAnel.java     energia guardada no item
   block/                     construto (luz sólida) e lanterna
+src/client/java/com/vontade/client/
+  VontadeClient.java         teclas (e, nas próximas fases, render, HUD e roda)
 src/main/resources/          modelos, texturas, traduções (pt_br, en_us), receitas, tags
 ```
 

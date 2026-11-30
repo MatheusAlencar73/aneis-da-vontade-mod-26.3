@@ -3,8 +3,10 @@ package com.vontade.block;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -14,7 +16,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+import com.vontade.equipamento.Equipamento;
 import com.vontade.item.AnelItem;
+import com.vontade.power.Construtos;
+import com.vontade.power.EnergiaAnel;
 
 /**
  * Lanterna da Vontade: recarrega o anel. A recarga em si acontece em
@@ -39,8 +44,14 @@ public class LanternaBlock extends Block {
 			return InteractionResult.PASS;
 		}
 
-		if (!level.isClientSide()) {
-			player.sendOverlayMessage(Component.translatable("message.vontade.lanterna_dica").withStyle(ChatFormatting.GREEN));
+		if (level instanceof ServerLevel server) {
+			Equipamento equipado = Equipamento.de(player);
+			if (EnergiaAnel.isAnel(equipado.anel()) || !equipado.bateria().isEmpty()) {
+				// Anel ou bateria equipados: a mão vazia basta para recarregar.
+				Construtos.recarregar(server, player, ItemStack.EMPTY, pos);
+			} else {
+				player.sendOverlayMessage(Component.translatable("message.vontade.lanterna_dica").withStyle(ChatFormatting.GREEN));
+			}
 		}
 
 		return InteractionResult.SUCCESS;

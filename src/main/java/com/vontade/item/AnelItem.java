@@ -5,8 +5,6 @@ import java.util.function.Consumer;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -17,17 +15,18 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
-import com.vontade.habilidade.Habilidade;
-import com.vontade.portador.SelecaoHabilidade;
+import com.vontade.equipamento.Equipamento;
 import com.vontade.power.Construtos;
+import com.vontade.power.UsoAnel;
 import com.vontade.power.EnergiaAnel;
 import com.vontade.registry.ModBlocks;
 
 /**
  * O anel.
  *  - Clique direito: forma o construto selecionado.
- *  - Tecla R (configurável) ou agachar + clique direito: troca de habilidade.
- *    A habilidade escolhida fica guardada no jogador, não no item (ver EstadoPortador).
+ *  - Teclas R/G: troca de habilidade (a escolhida fica no jogador, ver EstadoPortador).
+ *  - Agachar + clique direito: equipa no slot do anel (ao lado da armadura).
+ *  - Equipado, usa-se com a tecla V (ver UsoAnel).
  *  - Clique direito numa Lanterna da Vontade: recarrega 100%.
  *  - Passivas (voo, suporte vital) ficam em {@link com.vontade.power.PassivasAnel}.
  */
@@ -48,30 +47,13 @@ public class AnelItem extends Item {
 			return InteractionResult.SUCCESS;
 		}
 
-		// Atalho antigo, mantido para quem não quer usar a tecla: agachar + clique troca de habilidade.
+		// Agachar + clique direito: equipa o anel no slot próprio (troca com o que estiver lá).
 		if (player.isShiftKeyDown()) {
-			SelecaoHabilidade.proxima(player);
+			BateriaItem.equipar(server, player, hand, Equipamento.SLOT_ANEL);
 			return InteractionResult.SUCCESS;
 		}
 
-		Habilidade habilidade = SelecaoHabilidade.atual(player);
-		int custo = habilidade.custo().getAsInt();
-		boolean criativo = player.getAbilities().instabuild;
-
-		if (!criativo && EnergiaAnel.get(anel) < custo) {
-			player.sendOverlayMessage(Component.translatable("message.vontade.sem_energia").withStyle(ChatFormatting.RED));
-			server.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.BEACON_DEACTIVATE, SoundSource.PLAYERS, 0.5F, 1.5F);
-			return InteractionResult.FAIL;
-		}
-
-		if (habilidade.executar(server, player)) {
-			EnergiaAnel.gastar(anel, player, custo);
-			int recarga = habilidade.recarga().getAsInt();
-			if (recarga > 0) {
-				player.getCooldowns().addCooldown(anel, recarga);
-			}
-		}
-
+		UsoAnel.usar(server, player, anel);
 		return InteractionResult.SUCCESS;
 	}
 
@@ -99,7 +81,7 @@ public class AnelItem extends Item {
 
 	@Override
 	public int getBarWidth(ItemStack stack) {
-		return Math.round(13.0F * EnergiaAnel.get(stack) / EnergiaAnel.MAX);
+		return Math.round(13.0F * EnergiaAnel.get(stack) / EnergiaAnel.max(stack));
 	}
 
 	@Override
@@ -120,5 +102,6 @@ public class AnelItem extends Item {
 		}
 		tooltip.accept(Component.translatable("tooltip.vontade.dica_uso").withStyle(ChatFormatting.GRAY));
 		tooltip.accept(Component.translatable("tooltip.vontade.dica_modo").withStyle(ChatFormatting.GRAY));
+		tooltip.accept(Component.translatable("tooltip.vontade.dica_equipar").withStyle(ChatFormatting.GRAY));
 	}
 }

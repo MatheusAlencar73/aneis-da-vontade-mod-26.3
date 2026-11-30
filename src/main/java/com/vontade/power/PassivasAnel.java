@@ -12,6 +12,8 @@ import net.minecraft.world.item.ItemStack;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 
 import com.vontade.config.VontadeConfig;
+import com.vontade.equipamento.Equipamento;
+import com.vontade.item.BateriaItem;
 
 /**
  * Poderes passivos: voo e suporte vital debaixo d'água.
@@ -89,6 +91,18 @@ public final class PassivasAnel {
 				// "Paraquedas" de emergência: o anel gasta o resto da luz para não deixar o portador cair.
 				player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 200, 0));
 				player.sendOverlayMessage(Component.translatable("message.vontade.paraquedas").withStyle(ChatFormatting.RED));
+			}
+		}
+
+		// ---- Bateria equipada se reabastece sozinha ----
+		ItemStack bateria = Equipamento.de(player).bateria();
+		if (bateria.getItem() instanceof BateriaItem && c.regeneracaoBateriaPorSegundo > 0
+				&& EnergiaAnel.get(bateria) < EnergiaAnel.max(bateria)) {
+			int ganho = Math.max(1, c.regeneracaoBateriaPorSegundo / 2);
+			EnergiaAnel.set(bateria, EnergiaAnel.get(bateria) + ganho);
+			// A cada 5 segundos atualiza o slot para os clientes (barra da bateria), sem inundar a rede.
+			if (player.tickCount % 100 < INTERVALO) {
+				Equipamento.definirSlot(player, Equipamento.SLOT_BATERIA, bateria.copy());
 			}
 		}
 
