@@ -37,7 +37,10 @@ public final class VontadeConfig {
 	public boolean suporteVital = true;
 	public int custoSuporteVitalPorSegundo = 1;
 	public boolean fraquezaAmarela = true;
-	public boolean vontadeEscalaComXp = true;
+	/** Multiplica o XP ganho. Use 20 ou 50 para testar os níveis rapidamente. */
+	public double multiplicadorXp = 1.0;
+	/** Quanto a bateria equipada se reabastece sozinha, por segundo. */
+	public int regeneracaoBateriaPorSegundo = 2;
 
 	// ---- Construtos ----
 	public int custoRajada = 15;
@@ -116,6 +119,8 @@ public final class VontadeConfig {
 		recargaPonteTicks = clamp(recargaPonteTicks, 0, 1200);
 		recargaTratorTicks = clamp(recargaTratorTicks, 0, 1200);
 
+		multiplicadorXp = clamp(multiplicadorXp, 0.0, 1000.0);
+		regeneracaoBateriaPorSegundo = clamp(regeneracaoBateriaPorSegundo, 0, 1000);
 		danoRajada = clamp(danoRajada, 0.0, 100.0);
 		danoMarreta = clamp(danoMarreta, 0.0, 100.0);
 		alcanceRajada = clamp(alcanceRajada, 4.0, 96.0);

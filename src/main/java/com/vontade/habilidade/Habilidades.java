@@ -9,7 +9,7 @@ import com.vontade.power.Construtos;
 
 /**
  * Lista ordenada de todas as habilidades do anel verde.
- * A ordem aqui é a ordem em que a tecla de troca percorre as habilidades
+ * A ordem aqui (do nível mais baixo ao mais alto) é a ordem em que a tecla de troca percorre as habilidades
  * (e, na Fase 5, a ordem na roda radial).
  *
  * Para adicionar uma habilidade nova: crie o método do efeito em Construtos
@@ -24,17 +24,17 @@ public final class Habilidades {
 	public static final Habilidade ESCUDO = registrar(new Habilidade("escudo",
 			() -> VontadeConfig.get().custoEscudo, () -> VontadeConfig.get().recargaEscudoTicks, 1, Construtos::escudo));
 
-	public static final Habilidade MARRETA = registrar(new Habilidade("marreta",
-			() -> VontadeConfig.get().custoMarreta, () -> VontadeConfig.get().recargaMarretaTicks, 1, Construtos::marreta));
-
-	public static final Habilidade JAULA = registrar(new Habilidade("jaula",
-			() -> VontadeConfig.get().custoJaula, () -> VontadeConfig.get().recargaJaulaTicks, 1, Construtos::jaula));
-
 	public static final Habilidade PONTE = registrar(new Habilidade("ponte",
 			() -> VontadeConfig.get().custoPonte, () -> VontadeConfig.get().recargaPonteTicks, 1, Construtos::ponte));
 
 	public static final Habilidade TRATOR = registrar(new Habilidade("trator",
-			() -> VontadeConfig.get().custoTrator, () -> VontadeConfig.get().recargaTratorTicks, 1, Construtos::trator));
+			() -> VontadeConfig.get().custoTrator, () -> VontadeConfig.get().recargaTratorTicks, 2, Construtos::trator));
+
+	public static final Habilidade JAULA = registrar(new Habilidade("jaula",
+			() -> VontadeConfig.get().custoJaula, () -> VontadeConfig.get().recargaJaulaTicks, 3, Construtos::jaula));
+
+	public static final Habilidade MARRETA = registrar(new Habilidade("marreta",
+			() -> VontadeConfig.get().custoMarreta, () -> VontadeConfig.get().recargaMarretaTicks, 5, Construtos::marreta));
 
 	private Habilidades() {
 	}

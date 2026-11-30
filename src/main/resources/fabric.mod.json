@@ -29,5 +29,12 @@
 		"sodium": "*",
 		"lithium": "*",
 		"ferritecore": "*"
-	}
+	},
+	"mixins": [
+		"vontade.mixins.json",
+		{
+			"config": "vontade.client.mixins.json",
+			"environment": "client"
+		}
+	]
 }

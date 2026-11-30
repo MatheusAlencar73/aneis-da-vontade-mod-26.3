@@ -6,14 +6,20 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
-import com.vontade.config.VontadeConfig;
+import com.vontade.equipamento.Equipamento;
 import com.vontade.item.AnelItem;
+import com.vontade.portador.Niveis;
 import com.vontade.registry.ModComponents;
 
-/** Leitura e gasto da energia guardada no anel. Sem estado global: tudo vive no ItemStack. */
+/**
+ * Energia guardada no item (anel ou bateria). Sem estado global: tudo vive no ItemStack.
+ *
+ * Cada item guarda também a própria CAPACIDADE. No anel ela depende do nível do portador
+ * (ver {@link Niveis}); na bateria vem da config. Assim a barra do item é sempre correta,
+ * no cliente e no servidor, sem precisar perguntar nada ao jogador.
+ */
 public final class EnergiaAnel {
-	/** Escala fixa (os custos da config usam a mesma escala), assim cliente e servidor sempre concordam na barra. */
-	public static final int MAX = 1000;
+	public static final int CAPACIDADE_PADRAO = 1000;
 
 	private EnergiaAnel() {
 	}
@@ -22,17 +28,28 @@ public final class EnergiaAnel {
 		return stack.getOrDefault(ModComponents.ENERGIA, 0);
 	}
 
+	public static int max(ItemStack stack) {
+		return Math.max(1, stack.getOrDefault(ModComponents.CAPACIDADE, CAPACIDADE_PADRAO));
+	}
+
 	public static void set(ItemStack stack, int value) {
-		stack.set(ModComponents.ENERGIA, Math.max(0, Math.min(MAX, value)));
+		stack.set(ModComponents.ENERGIA, Math.max(0, Math.min(max(stack), value)));
+	}
+
+	public static void definirCapacidade(ItemStack stack, int capacidade) {
+		stack.set(ModComponents.CAPACIDADE, Math.max(1, capacidade));
+		if (get(stack) > capacidade) {
+			set(stack, capacidade);
+		}
 	}
 
 	public static int percent(ItemStack stack) {
-		return get(stack) * 100 / MAX;
+		return (int) ((long) get(stack) * 100 / max(stack));
 	}
 
 	/**
-	 * Gasta energia. Criativo não gasta. Avisa o jogador ao cruzar 25%, 10% e 0%,
-	 * como o anel dos quadrinhos avisa o portador.
+	 * Gasta energia do anel. Criativo não gasta. Conta XP para o nível do anel e
+	 * avisa o jogador ao cruzar 25%, 10% e 0%.
 	 *
 	 * @return false se não havia energia suficiente.
 	 */
@@ -48,21 +65,22 @@ public final class EnergiaAnel {
 
 		int depois = antes - custo;
 		set(stack, depois);
-		avisarSeCruzou(player, antes, depois);
+		avisarSeCruzou(player, antes, depois, max(stack));
+		Niveis.registrarGasto(player, custo);
 		return true;
 	}
 
-	private static void avisarSeCruzou(Player player, int antes, int depois) {
+	private static void avisarSeCruzou(Player player, int antes, int depois, int max) {
 		String chave = null;
 		ChatFormatting cor = ChatFormatting.GOLD;
 
 		if (depois == 0) {
 			chave = "message.vontade.energia_0";
 			cor = ChatFormatting.RED;
-		} else if (antes * 10 > MAX && depois * 10 <= MAX) {
+		} else if ((long) antes * 10 > max && (long) depois * 10 <= max) {
 			chave = "message.vontade.energia_10";
 			cor = ChatFormatting.RED;
-		} else if (antes * 4 > MAX && depois * 4 <= MAX) {
+		} else if ((long) antes * 4 > max && (long) depois * 4 <= max) {
 			chave = "message.vontade.energia_25";
 		}
 
@@ -72,10 +90,15 @@ public final class EnergiaAnel {
 	}
 
 	/**
-	 * Procura um anel: mão principal, mão secundária e depois o inventário.
+	 * Procura o anel em uso: primeiro o slot próprio, depois as mãos, depois o inventário.
 	 * Prefere um anel com carga. Retorna {@link ItemStack#EMPTY} se não houver nenhum.
 	 */
 	public static ItemStack encontrar(Player player) {
+		ItemStack equipado = Equipamento.de(player).anel();
+		if (isAnel(equipado) && get(equipado) > 0) {
+			return equipado;
+		}
+
 		ItemStack main = player.getMainHandItem();
 		if (isAnel(main) && get(main) > 0) {
 			return main;
@@ -86,7 +109,7 @@ public final class EnergiaAnel {
 			return off;
 		}
 
-		ItemStack descarregado = isAnel(main) ? main : (isAnel(off) ? off : ItemStack.EMPTY);
+		ItemStack descarregado = isAnel(equipado) ? equipado : (isAnel(main) ? main : (isAnel(off) ? off : ItemStack.EMPTY));
 		Inventory inventory = player.getInventory();
 		for (int i = 0; i < inventory.getContainerSize(); i++) {
 			ItemStack stack = inventory.getItem(i);
@@ -106,11 +129,8 @@ public final class EnergiaAnel {
 		return !stack.isEmpty() && stack.getItem() instanceof AnelItem;
 	}
 
-	/** Força de vontade: com a opção ligada, o nível de XP (até 30) aumenta o dano em até +60%. */
+	/** Força dos construtos: vem do nível do anel (ver tabela em {@link Niveis}). */
 	public static float forcaDeVontade(Player player) {
-		if (!VontadeConfig.get().vontadeEscalaComXp) {
-			return 1.0F;
-		}
-		return 1.0F + Math.min(player.experienceLevel, 30) * 0.02F;
+		return Niveis.forca(Niveis.nivelDe(player));
 	}
 }
