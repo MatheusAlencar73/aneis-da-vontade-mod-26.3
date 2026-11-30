@@ -42,6 +42,12 @@ public final class VontadeConfig {
 	/** Quanto a bateria equipada se reabastece sozinha, por segundo. */
 	public int regeneracaoBateriaPorSegundo = 2;
 
+	// ---- Visual (Fase 1B, só no cliente) ----
+	/** Mostra o anel no dedo do jogador (1ª e 3ª pessoa). */
+	public boolean mostrarAnelNoDedo = true;
+	/** Mostra a bateria equipada girando em volta do jogador. */
+	public boolean mostrarBateriaOrbitando = true;
+
 	// ---- Construtos ----
 	public int custoRajada = 15;
 	public int recargaRajadaTicks = 8;

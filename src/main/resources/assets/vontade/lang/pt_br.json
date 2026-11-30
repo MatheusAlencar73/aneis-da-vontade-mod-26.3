@@ -42,5 +42,7 @@
   "message.vontade.bateria_equipada": "Bateria equipada. Recarregue o anel com a tecla B.",
   "tooltip.vontade.reserva": "Reserva: %s / %s",
   "tooltip.vontade.dica_bateria": "Clique direito: equipar. Tecla B: recarregar o anel.",
-  "tooltip.vontade.dica_equipar": "Agachar + clique direito: equipar no slot do anel"
+  "tooltip.vontade.dica_equipar": "Agachar + clique direito: equipar no slot do anel",
+  "command.vontade.nivel": "Nível do anel definido para %s",
+  "command.vontade.info": "Anel nível %s | XP %s | Energia %s / %s"
 }
