@@ -45,6 +45,11 @@ public final class PassivasAnel {
 		if (player.isSpectator()) {
 			return;
 		}
+		tickPassivas(player);
+		sincronizarSeMudou(player);
+	}
+
+	private static void tickPassivas(ServerPlayer player) {
 
 		VontadeConfig c = VontadeConfig.get();
 		Abilities abilities = player.getAbilities();
@@ -100,10 +105,6 @@ public final class PassivasAnel {
 				&& EnergiaAnel.get(bateria) < EnergiaAnel.max(bateria)) {
 			int ganho = Math.max(1, c.regeneracaoBateriaPorSegundo / 2);
 			EnergiaAnel.set(bateria, EnergiaAnel.get(bateria) + ganho);
-			// A cada 5 segundos atualiza o slot para os clientes (barra da bateria), sem inundar a rede.
-			if (player.tickCount % 100 < INTERVALO) {
-				Equipamento.definirSlot(player, Equipamento.SLOT_BATERIA, bateria.copy());
-			}
 		}
 
 		// ---- Suporte vital (respirar debaixo d'água) ----
@@ -113,6 +114,21 @@ public final class PassivasAnel {
 			EnergiaAnel.gastar(anel, player, Math.min(custo, EnergiaAnel.get(anel)));
 		}
 	}
+
+	/**
+	 * Energia do anel/bateria equipados mudou desde o último envio? Reenvia (no máximo 2x por segundo).
+	 * Assim a HUD fica em dia durante o voo e a regeneração da bateria, sem pacotes a cada tick.
+	 */
+	private static void sincronizarSeMudou(ServerPlayer player) {
+		Equipamento equipamento = Equipamento.de(player);
+		long assinatura = ((long) EnergiaAnel.get(equipamento.anel()) << 32) | (EnergiaAnel.get(equipamento.bateria()) & 0xFFFFFFFFL);
+		Long anterior = ULTIMO_ENVIO.put(player, assinatura);
+		if (anterior != null && anterior != assinatura) {
+			Equipamento.sincronizar(player);
+		}
+	}
+
+	private static final java.util.Map<ServerPlayer, Long> ULTIMO_ENVIO = new java.util.WeakHashMap<>();
 
 	/** Rastro discreto enquanto voa: 2 partículas por meio segundo, só se a densidade permitir. */
 	private static void rastro(ServerPlayer player) {

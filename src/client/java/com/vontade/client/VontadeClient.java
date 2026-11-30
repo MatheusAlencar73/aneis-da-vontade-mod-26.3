@@ -11,13 +11,14 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 
 import com.vontade.VontadeMod;
+import com.vontade.client.gui.HudVontade;
+import com.vontade.client.gui.RodaHabilidadesScreen;
 import com.vontade.portador.EstadoPortador;
 import com.vontade.rede.AcaoAnelPayload;
 import com.vontade.rede.SelecionarHabilidadePayload;
 
 /**
- * Lado do cliente: teclas do anel. Nas próximas fases recebe a renderização
- * do anel e da bateria, a aura, a HUD e a roda de habilidades.
+ * Lado do cliente: teclas do anel, HUD e roda de habilidades (Z).
  *
  * Todas as teclas ficam em Opções → Controles → Atalhos → "Anéis da Vontade".
  */
@@ -28,6 +29,7 @@ public class VontadeClient implements ClientModInitializer {
 	private static final KeyMapping ANTERIOR = registrar("key.vontade.anterior", InputConstants.KEY_G);
 	private static final KeyMapping USAR = registrar("key.vontade.usar", InputConstants.KEY_V);
 	private static final KeyMapping RECARREGAR = registrar("key.vontade.recarregar", InputConstants.KEY_B);
+	private static final KeyMapping RODA = registrar("key.vontade.roda", InputConstants.KEY_Z);
 
 	private static KeyMapping registrar(String nome, int tecla) {
 		return KeyMappingHelper.registerKeyMapping(new KeyMapping(nome, InputConstants.Type.KEYBOARD, tecla, CATEGORIA));
@@ -35,6 +37,8 @@ public class VontadeClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		HudVontade.register();
+
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			LocalPlayer player = client.player;
 
@@ -51,6 +55,11 @@ public class VontadeClient implements ClientModInitializer {
 			while (USAR.consumeClick()) {
 				if (player != null) {
 					ClientPlayNetworking.send(new AcaoAnelPayload(AcaoAnelPayload.USAR));
+				}
+			}
+			while (RODA.consumeClick()) {
+				if (player != null && client.gui.screen() == null) {
+					client.gui.setScreen(new RodaHabilidadesScreen(RODA));
 				}
 			}
 			while (RECARREGAR.consumeClick()) {

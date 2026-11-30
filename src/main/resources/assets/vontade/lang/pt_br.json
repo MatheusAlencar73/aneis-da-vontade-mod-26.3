@@ -44,5 +44,14 @@
   "tooltip.vontade.dica_bateria": "Clique direito: equipar. Tecla B: recarregar o anel.",
   "tooltip.vontade.dica_equipar": "Agachar + clique direito: equipar no slot do anel",
   "command.vontade.nivel": "Nível do anel definido para %s",
-  "command.vontade.info": "Anel nível %s | XP %s | Energia %s / %s"
+  "command.vontade.info": "Anel nível %s | XP %s | Energia %s / %s",
+  "key.vontade.roda": "Roda de habilidades",
+  "screen.vontade.roda": "Roda de habilidades",
+  "hud.vontade.nivel": "Nv %s",
+  "roda.vontade.custo": "Custo: %s",
+  "roda.vontade.recarga": "Recarga: %s s",
+  "roda.vontade.requer": "Requer nível %s",
+  "roda.vontade.nivel": "Nível %s  ·  XP %s / %s",
+  "roda.vontade.nivel_max": "Nível %s (máximo)",
+  "roda.vontade.dica": "Solte a tecla ou clique para escolher  ·  Esc fecha"
 }

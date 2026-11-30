@@ -57,4 +57,15 @@ public record Equipamento(ItemStack anel, ItemStack bateria) {
 	public static void definirSlot(Entity entity, int slot, ItemStack stack) {
 		definir(entity, de(entity).com(slot, stack));
 	}
+
+	/**
+	 * Reenvia o equipamento aos clientes. Necessário quando a energia de um item
+	 * equipado muda "por dentro" (o Fabric só sincroniza quando o anexo é trocado).
+	 */
+	public static void sincronizar(Entity entity) {
+		Equipamento atual = de(entity);
+		if (atual != VAZIO) {
+			definir(entity, new Equipamento(atual.anel().copy(), atual.bateria().copy()));
+		}
+	}
 }

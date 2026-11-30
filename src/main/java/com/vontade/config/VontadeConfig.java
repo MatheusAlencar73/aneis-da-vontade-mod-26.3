@@ -48,6 +48,12 @@ public final class VontadeConfig {
 	/** Mostra a bateria equipada girando em volta do jogador. */
 	public boolean mostrarBateriaOrbitando = true;
 
+	// ---- HUD (Fase 5, só no cliente) ----
+	/** Mostra o painel do anel na tela. */
+	public boolean hudAtivo = true;
+	/** Canto do painel: superior_esquerdo, superior_direito, inferior_esquerdo ou inferior_direito. */
+	public String hudCanto = "superior_esquerdo";
+
 	// ---- Construtos ----
 	public int custoRajada = 15;
 	public int recargaRajadaTicks = 8;
@@ -126,6 +132,9 @@ public final class VontadeConfig {
 		recargaTratorTicks = clamp(recargaTratorTicks, 0, 1200);
 
 		multiplicadorXp = clamp(multiplicadorXp, 0.0, 1000.0);
+		if (hudCanto == null || !java.util.List.of("superior_esquerdo", "superior_direito", "inferior_esquerdo", "inferior_direito").contains(hudCanto)) {
+			hudCanto = "superior_esquerdo";
+		}
 		regeneracaoBateriaPorSegundo = clamp(regeneracaoBateriaPorSegundo, 0, 1000);
 		danoRajada = clamp(danoRajada, 0.0, 100.0);
 		danoMarreta = clamp(danoMarreta, 0.0, 100.0);

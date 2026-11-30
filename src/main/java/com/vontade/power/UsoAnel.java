@@ -59,6 +59,8 @@ public final class UsoAnel {
 			if (recarga > 0) {
 				player.getCooldowns().addCooldown(anel, recarga);
 			}
+			// A HUD mostra a energia nova na hora.
+			Equipamento.sincronizar(player);
 		}
 	}
 

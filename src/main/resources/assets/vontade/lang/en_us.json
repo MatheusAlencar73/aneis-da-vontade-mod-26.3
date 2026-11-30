@@ -44,5 +44,14 @@
   "tooltip.vontade.dica_bateria": "Right-click: equip. B key: recharge the ring.",
   "tooltip.vontade.dica_equipar": "Sneak + right-click: equip in the ring slot",
   "command.vontade.nivel": "Ring level set to %s",
-  "command.vontade.info": "Ring level %s | XP %s | Energy %s / %s"
+  "command.vontade.info": "Ring level %s | XP %s | Energy %s / %s",
+  "key.vontade.roda": "Ability wheel",
+  "screen.vontade.roda": "Ability wheel",
+  "hud.vontade.nivel": "Lv %s",
+  "roda.vontade.custo": "Cost: %s",
+  "roda.vontade.recarga": "Cooldown: %s s",
+  "roda.vontade.requer": "Requires level %s",
+  "roda.vontade.nivel": "Level %s  ·  XP %s / %s",
+  "roda.vontade.nivel_max": "Level %s (max)",
+  "roda.vontade.dica": "Release the key or click to choose  ·  Esc closes"
 }
