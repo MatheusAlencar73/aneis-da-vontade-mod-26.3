@@ -96,7 +96,7 @@ public class CamadaVontade extends RenderLayer<AvatarRenderState, PlayerModel> {
 			// No espaço do modelo o Y cresce para baixo e 0 fica na altura dos ombros.
 			poseStack.translate(Mth.cos(angulo) * 0.9F, 0.25F + balanco, Mth.sin(angulo) * 0.9F);
 			poseStack.scale(1.0F, -1.0F, -1.0F);
-			poseStack.mulPose(Axis.YP.rotationDegrees(t * 6.0F));
+			poseStack.rotate(Axis.YP.rotationDegrees(t * 6.0F));
 			poseStack.scale(0.8F, 0.8F, 0.8F);
 			bateria.submit(poseStack, coletor, LUZ_TOTAL, OverlayTexture.NO_OVERLAY, estado.outlineColor);
 			poseStack.popPose();
